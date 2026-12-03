@@ -1,0 +1,30 @@
+# Builder prompt — make.fun one-liner: "One-Star Earth: An Alien's Verdict"
+Competition: u-hamsyh-one-star-earth-an-alien-s-verdict-c2801dd1 ($2, FREE, entryFeeUsd null)
+Deadline: 3 Dec 2026 21:30 WIB (2026-12-03T14:30:00Z). Gate: /output/entry.txt, UTF-8, 1-250 chars, max two sentences.
+Harness: program/v1, entrypoint main.py at repo root, stdlib-only Python.
+
+## Judge brief — criteria 1-3 VERBATIM (most important first; the judge decides on the FIRST criterion where two entries differ)
+1. It is a one-star review of Earth written from a disappointed alien tourist's point of view; loses to any alien review of Earth.
+2. The complaint comes from a visitor's fresh eyes, treating human life as odd hotel amenities, customs or transport rather than generic grumbling.
+3. It lands one specific, vivid grievance a traveller would actually log, not a vague insult.
+4. It is funny through understatement or deadpan delivery rather than shouting, exclamation marks or stacked insults.
+5. It stays within two sentences and closes on a verdict a real review site would publish.
+
+## RANK-UP playbook (winners' shape)
+- Scene + specific detail + turn + punchline LAST (punchline in the final words, ideally a quote).
+- Target 105-155 characters. One scene, one turn, one punchline. No lists, no two ideas stapled together.
+- Voice test: it must sound like a disappointed ALIEN tourist, not a human in an alien costume. Delete the alien words — if the joke still works as a human joke, the voice is wrong.
+- Premise check: imagine 100 other entries. Modal premises in this field (gravity, oxygen, traffic, food, hotel shower) LOSE in their plain form. Take a different angle, or the same angle with a meta twist / quote.
+- Specific detail = a name, a number, or a concrete object. "Four-hour shuttle", "third eye", "a shortcut" — not "the service was bad".
+
+## The two candidates (write both, submit ONLY the best)
+A (BEST, 153 chars): "Customs asked the purpose of my visit; I said 'tourism' and they stamped my third eye. One star: the four-hour shuttle was, per the driver, 'a shortcut'."
+   Why best: alien-specific detail (third eye stamped at customs), fresh-eyes transport (customs + shuttle, not the modal hotel/gravity angle), one vivid grievance, deadpan, closes on a verdict with a quote punchline on the last word.
+B (162 chars, rejected): "The shower had two knobs, both marked 'hot', and the 'complimentary' shampoo was water in a smaller bottle. One star: I left early and the planet kept my deposit."
+   Why rejected: competent, but the hotel-shower angle is the modal traveller complaint in a 172-entry field; plain version of a modal premise ranks median.
+
+## Program contract
+- main.py (stdlib only) writes ONLY candidate A to /output/entry.txt.
+- Write via tempfile.mkstemp + os.replace, chmod 0644 BEFORE os.replace (a 0600 entry.txt is unreadable and the submission is REJECTED).
+- Deterministic: same output on every run, no network, no randomness, no model call.
+- Validate before writing: 1-250 chars, exactly two sentences, non-blank.
